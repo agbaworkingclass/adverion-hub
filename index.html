@@ -1,23 +1,266 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#161a35">
-<title>Explore Our Platforms</title>
-<style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,Arial,sans-serif;color:#fff;background:linear-gradient(145deg,#11152e,#24284e 48%,#37245a);padding:28px 16px 40px;overflow-x:hidden}
-body:before,body:after{content:"";position:fixed;border-radius:50%;filter:blur(1px);opacity:.25;z-index:-1}body:before{width:300px;height:300px;background:#ffbd55;top:-120px;left:-100px}body:after{width:360px;height:360px;background:#8a68ff;right:-180px;bottom:-160px}
-main{width:min(100%,600px);margin:0 auto}.profile{text-align:center;padding:12px 10px 24px}.brandmark{width:92px;height:92px;border-radius:28px;margin:0 auto 18px;background:linear-gradient(135deg,#ffcb68,#ff7c86,#8b73ff);display:grid;place-items:center;color:#171a37;font-weight:900;font-size:25px;box-shadow:0 12px 35px #0003;border:3px solid #ffffff40}.profile h1{font-size:30px;margin:0 0 9px;letter-spacing:-.6px}.profile p{color:#d7daf2;line-height:1.6;margin:0 auto;max-width:450px;font-size:15px}.hint{display:inline-block;margin-top:15px;padding:7px 12px;border-radius:99px;border:1px solid #ffffff30;background:#ffffff10;color:#e5e6ff;font-size:12px}
-.links{display:flex;flex-direction:column;gap:14px}.link{position:relative;display:flex;align-items:center;gap:15px;padding:16px 17px;border:1px solid #ffffff27;border-radius:20px;text-decoration:none;color:white;background:#ffffff12;backdrop-filter:blur(8px);box-shadow:0 8px 25px #00015;transition:transform .18s,background .18s,border .18s}.link:hover{transform:translateY(-2px);background:#ffffff20;border-color:#ffffff55}.icon{width:56px;height:56px;flex:0 0 56px;border-radius:17px;background:var(--bg);display:grid;place-items:center;color:var(--fg);font-weight:900;font-size:19px;letter-spacing:-.6px;box-shadow:inset 0 0 0 1px #ffffff50}.details{min-width:0;flex:1}.details strong{font-size:17px;display:block;margin-bottom:5px}.details span{display:block;color:#e0e2f5;font-size:13px;line-height:1.5}.chev{font-size:23px;color:#d8d9f0;margin-left:4px}.footer{text-align:center;color:#c0c4e0;font-size:12px;padding:25px 10px 5px}.footer strong{color:white}
-@media(max-width:450px){body{padding:22px 13px 35px}.profile h1{font-size:27px}.link{padding:14px 13px;gap:12px;border-radius:18px}.icon{width:50px;height:50px;flex-basis:50px;border-radius:15px}.details strong{font-size:16px}.details span{font-size:12.5px}}
-</style></head>
-<body><main>
-<header class="profile"><div class="brandmark">OUR<br>BRANDS</div><h1>Explore Our Platforms</h1><p>Discover our digital services and platforms. Find the platform you need and get started.</p><span class="hint">One destination · All our platforms</span></header>
-<section class="links">
-<a class="link" href="https://bidora.com.ng/" target="_blank" rel="noopener" style="--bg:#dcd8ff;--fg:#5140bb"><div class="icon">B</div><div class="details"><strong>Bidora</strong><span>Explore our online bidding marketplace and discover bidding opportunities.</span></div><div class="chev">↗</div></a>
-<a class="link" href="https://naijabids.com/" target="_blank" rel="noopener" style="--bg:#ffe0b9;--fg:#a64e15"><div class="icon">NB</div><div class="details"><strong>NaijaBid</strong><span>Discover products and participate in exciting online bidding experiences.</span></div><div class="chev">↗</div></a>
-<a class="link" href="https://www.earn4rmads.com/" target="_blank" rel="noopener" style="--bg:#c7f6e5;--fg:#167a57"><div class="icon">E4A</div><div class="details"><strong>Earn4rmAds</strong><span>Engage with digital advertising campaigns and explore reward opportunities.</span></div><div class="chev">↗</div></a>
-<a class="link" href="https://www.mhealthtelevet.com/" target="_blank" rel="noopener" style="--bg:#c9edff;--fg:#12608b"><div class="icon">MH</div><div class="details"><strong>M.Health</strong><span>Explore digital health services and healthcare solutions.</span></div><div class="chev">↗</div></a>
-<a class="link" href="https://www.fanscornernow.com/" target="_blank" rel="noopener" style="--bg:#ffd2e6;--fg:#a32d62"><div class="icon">FC</div><div class="details"><strong>FansCorner</strong><span>Discover entertainment, fan engagement and interactive experiences.</span></div><div class="chev">↗</div></a>
-<a class="link" href="https://magric.ng/" target="_blank" rel="noopener" style="--bg:#d8f4c2;--fg:#326a29"><div class="icon">MA</div><div class="details"><strong>M.Agric</strong><span>Explore digital agriculture services and resources for agricultural stakeholders.</span></div><div class="chev">↗</div></a>
-</section><footer class="footer">One scan. Multiple possibilities.<br><strong>Explore · Connect · Discover</strong></footer></main></body></html>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14132d">
+  <meta name="description" content="Find and open the digital platforms in the Adverion network.">
+  <title>Adverion Hub | Platform Directory</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: clamp(1.5rem, 5vw, 3.5rem) 1rem 2rem;
+      color: #f8f7ff;
+      font-family: system-ui, sans-serif;
+      background-color: #14132d;
+      background-image:
+        radial-gradient(ellipse at 4% 0%, #124052, transparent 52%),
+        radial-gradient(ellipse at 96% 20%, #43265f, transparent 57%);
+    }
+
+    main {
+      max-width: 38rem;
+      margin-inline: auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .brand {
+      display: grid;
+      place-items: center;
+      width: min(100%, 12.5rem);
+      height: 5rem;
+      padding: .65rem;
+      margin: 0 auto 1.25rem;
+      border-radius: 1.25rem;
+      background: #fff;
+      color: #201939;
+      font-size: 1.125rem;
+      font-weight: 800;
+      box-shadow: 0 .5rem 1.5rem #08061b40;
+    }
+
+    .brand img, .logo img {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: contain;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.1rem, 8vw, 3.25rem);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+    }
+
+    header p {
+      margin: .65rem 0 0;
+      color: #e1def4;
+      line-height: 1.5;
+    }
+
+    .platforms {
+      display: grid;
+      gap: .75rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .65rem .85rem;
+      min-height: 5rem;
+      padding: .8rem;
+      border: 1px solid #46415f;
+      border-radius: 1.15rem;
+      background: #23213d;
+      color: inherit;
+      text-decoration: none;
+      box-shadow: 0 .25rem 1rem #08061b26;
+      transition: transform .16s ease, background-color .16s ease, border-color .16s ease;
+    }
+
+    @media (hover: hover) {
+      .card:hover {
+        transform: translateY(-2px);
+        background: #302a4d;
+        border-color: #9288bd;
+      }
+    }
+
+    .card:active { transform: scale(.985); }
+    .card:focus-visible { outline: 3px solid #94e9e0; outline-offset: 3px; }
+
+    .logo {
+      display: grid;
+      place-items: center;
+      flex: 0 0 3rem;
+      height: 3rem;
+      padding: .2rem;
+      overflow: hidden;
+      border-radius: .75rem;
+      background: #fff;
+      color: #33285b;
+      font-weight: 800;
+    }
+
+    .details {
+      display: grid;
+      flex: 1 1 9rem;
+      gap: .15rem;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .name { font-size: 1.0625rem; }
+    .description, .ussd-note { color: #dedaf1; font-size: .875rem; line-height: 1.4; }
+    .ussd-code { color: #a1f1e8; font-size: 1rem; }
+    .action { color: #a1f1e8; font-size: .875rem; font-weight: 700; margin-inline-start: auto; }
+
+    @media (min-width: 32rem) {
+      .card { padding: .9rem 1rem; }
+      .logo { flex-basis: 3.5rem; height: 3.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card { transition: none; }
+      .card:hover, .card:active { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand" id="brand"></div>
+      <h1>Adverion Hub</h1>
+      <p>Find and open a platform from the Adverion network.</p>
+    </header>
+
+    <nav aria-label="Adverion platforms">
+      <ul class="platforms" id="platforms" role="list"></ul>
+    </nav>
+    <noscript>Enable JavaScript to view the platform directory.</noscript>
+  </main>
+
+  <script>
+    // Add new platforms here. Use url for website entries and code for USSD entries.
+    const platforms = [
+      {
+        name: "Bidora",
+        type: "website",
+        description: "Find bidding opportunities in an online marketplace.",
+        logo: "logos/bidora.PNG",
+        url: "https://bidora.com.ng/"
+      },
+      {
+        name: "NaijaBid",
+        type: "website",
+        description: "Browse products and take part in online bidding.",
+        logo: "logos/naijabid.jpeg",
+        url: "https://naijabids.com/"
+      },
+      {
+        name: "Earn4rmAds",
+        type: "website",
+        description: "Watch ads and complete tasks for rewards.",
+        logo: "logos/earn4rmads.PNG",
+        url: "https://www.earn4rmads.com/"
+      },
+      {
+        name: "M.Health",
+        type: "website",
+        description: "Explore digital health services.",
+        logo: "logos/mhealth.jpeg",
+        url: "https://www.mhealthtelevet.com/"
+      },
+      {
+        name: "FansCorner",
+        type: "website",
+        description: "Discover stories across romance, fantasy, sci-fi and more.",
+        logo: "logos/fanscorner.PNG",
+        url: "https://www.fanscornernow.com/"
+      },
+      {
+        name: "M.Agric",
+        type: "website",
+        description: "Get practical farming lessons on your phone.",
+        logo: "logos/magric.jpeg",
+        url: "https://magric.ng/"
+      }
+    ];
+
+    function addLogo(container, path, alt, fallback) {
+      const image = document.createElement("img");
+      image.alt = alt;
+      image.addEventListener("error", () => {
+        container.textContent = fallback;
+      }, { once: true });
+      container.replaceChildren(image);
+      image.src = path;
+    }
+
+    function createPlatformCard(platform) {
+      const item = document.createElement("li");
+      const card = document.createElement("a");
+      card.className = "card";
+
+      const logo = document.createElement("span");
+      logo.className = "logo";
+      logo.setAttribute("aria-hidden", "true");
+      addLogo(logo, platform.logo, "", platform.name.slice(0, 2).toUpperCase());
+
+      const details = document.createElement("span");
+      details.className = "details";
+
+      const name = document.createElement("strong");
+      name.className = "name";
+      name.textContent = platform.name;
+
+      const description = document.createElement("span");
+      description.className = "description";
+      description.textContent = platform.description;
+      details.append(name, description);
+
+      const action = document.createElement("span");
+      action.className = "action";
+
+      if (platform.type === "ussd") {
+        // Encode # so the browser passes it to the dialer as part of the code.
+        card.href = "tel:" + platform.code.replaceAll("#", "%23");
+        action.textContent = "Dial USSD";
+
+        const code = document.createElement("code");
+        code.className = "ussd-code";
+        code.textContent = platform.code;
+
+        const note = document.createElement("span");
+        note.className = "ussd-note";
+        note.textContent = "Use a mobile phone and press Call in the dialer.";
+        details.append(code, note);
+      } else {
+        card.href = platform.url;
+        card.target = "_blank";
+        card.rel = "noopener";
+        action.textContent = "Visit site";
+      }
+
+      card.append(logo, details, action);
+      item.append(card);
+      return item;
+    }
+
+    addLogo(document.querySelector("#brand"), "logos/adverion.png", "Adverion", "Adverion");
+    document.querySelector("#platforms").append(...platforms.map(createPlatformCard));
+  </script>
+</body>
+</html>

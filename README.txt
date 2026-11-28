@@ -1,0 +1,1 @@
+Linktree-style platform hub. Deploy index.html to GitHub/Vercel as a static site. Generate QR after publishing the permanent landing page URL.

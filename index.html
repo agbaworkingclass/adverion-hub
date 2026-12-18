@@ -138,6 +138,65 @@
       .logo { flex-basis: 3.5rem; height: 3.5rem; }
     }
 
+    .modal {
+      width: min(22rem, calc(100% - 2rem));
+      max-height: calc(100% - 2rem);
+      padding: 1.25rem;
+      border: 1px solid #46415f;
+      border-radius: 1.15rem;
+      background: #23213d;
+      color: inherit;
+      box-shadow: 0 1rem 3rem #08061b80;
+    }
+    .modal::backdrop { background: #08061bb8; }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
+    .modal h2 { margin: 0; font-size: 1.35rem; }
+    .modal-head p { margin: .2rem 0 0; color: #dedaf1; }
+    .close {
+      flex: 0 0 2.75rem;
+      height: 2.75rem;
+      border: 1px solid #46415f;
+      border-radius: .75rem;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    .networks { display: grid; gap: .6rem; margin: 1rem 0; }
+    .network {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .25rem .75rem;
+      min-height: 3.5rem;
+      padding: .75rem 1rem;
+      border: 1px solid #9288bd;
+      border-radius: .85rem;
+      background: #302a4d;
+      color: inherit;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .copy {
+      justify-self: end;
+      margin-top: -.3rem;
+      padding: .4rem;
+      border: 0;
+      background: none;
+      color: #dedaf1;
+      font: inherit;
+      font-size: .8125rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .modal .ussd-note { margin: 0; }
+    .status { margin: .75rem 0 0; color: #ffd99a; font-size: .875rem; line-height: 1.4; }
+    .status:empty { display: none; }
+    .visit { display: block; margin-top: 1rem; padding: .5rem; color: #a1f1e8; font-size: .875rem; font-weight: 700; text-align: center; }
+    .modal :focus-visible { outline: 3px solid #94e9e0; outline-offset: 2px; }
+
     @media (prefers-reduced-motion: reduce) {
       .card { transition: none; }
       .card:hover, .card:active { transform: none; }
@@ -158,8 +217,23 @@
     <noscript>Enable JavaScript to view the platform directory.</noscript>
   </main>
 
+  <dialog class="modal" id="ussd-modal" aria-labelledby="ussd-title">
+    <div class="modal-head">
+      <div>
+        <h2 id="ussd-title"></h2>
+        <p>Select Your Network</p>
+      </div>
+      <button type="button" class="close" id="ussd-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="networks" id="ussd-networks"></div>
+    <p class="ussd-note" id="ussd-note"></p>
+    <p class="status" id="ussd-status" role="status"></p>
+    <a class="visit" id="ussd-visit" target="_blank" rel="noopener">Already subscribed? Visit website</a>
+  </dialog>
+
   <script>
     // Add new platforms here. Use url for website entries and code for USSD entries.
+    // A website entry with "subscribe" shows the network selector before the site.
     const platforms = [
       {
         name: "Bidora",
@@ -173,7 +247,8 @@
         type: "website",
         description: "Browse products and take part in online bidding.",
         logo: "logos/naijabid.jpeg",
-        url: "https://naijabids.com/"
+        url: "https://naijabids.com/",
+        subscribe: { Glo: "*20790*2*1#", MTN: "*20790*2#" }
       },
       {
         name: "Earn4rmAds",
@@ -187,21 +262,24 @@
         type: "website",
         description: "Explore digital health services.",
         logo: "logos/mhealth.jpeg",
-        url: "https://www.mhealthtelevet.com/"
+        url: "https://www.mhealthtelevet.com/",
+        subscribe: { Glo: "*20790*1*1#", MTN: "*20790*3#" }
       },
       {
         name: "FansCorner",
         type: "website",
         description: "Discover stories across romance, fantasy, sci-fi and more.",
         logo: "logos/fanscorner.PNG",
-        url: "https://www.fanscornernow.com/"
+        url: "https://www.fanscornernow.com/",
+        subscribe: { Glo: "*13223*1*1#" }
       },
       {
         name: "M.Agric",
         type: "website",
         description: "Get practical farming lessons on your phone.",
         logo: "logos/magric.jpeg",
-        url: "https://magric.ng/"
+        url: "https://magric.ng/",
+        subscribe: { Glo: "*20791*2*1#", MTN: "*20791*3#" }
       }
     ];
 
@@ -214,6 +292,75 @@
       container.replaceChildren(image);
       image.src = path;
     }
+
+    // "#" must be encoded, otherwise the browser drops it from the dialled code.
+    const dialLink = (code) => "tel:" + code.replaceAll("#", "%23");
+
+    const modal = document.querySelector("#ussd-modal");
+    const status = document.querySelector("#ussd-status");
+    const visit = document.querySelector("#ussd-visit");
+    // The pointer check covers phones that are set to request the desktop site.
+    const isMobile = /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent) ||
+      matchMedia("(pointer: coarse)").matches;
+    const isApple = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    function createNetworkOption([network, code]) {
+      const link = document.createElement("a");
+      link.className = "network";
+      link.href = dialLink(code);
+
+      const label = document.createElement("span");
+      label.textContent = network;
+      const value = document.createElement("code");
+      value.className = "ussd-code";
+      value.textContent = code;
+      link.append(label, value);
+
+      link.addEventListener("click", (event) => {
+        if (isMobile) return;
+        event.preventDefault();
+        status.textContent = "USSD codes only work on a mobile phone. On your " +
+          network + " line, dial " + code + " and press Call.";
+      });
+
+      const copy = document.createElement("button");
+      copy.type = "button";
+      copy.className = "copy";
+      copy.textContent = "Copy " + network + " code";
+      copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(code);
+          status.textContent = "Copied " + code + ". Paste it into your phone dialer.";
+        } catch {
+          status.textContent = "Could not copy. Please type " + code + " into your phone dialer.";
+        }
+      });
+
+      return [link, copy];
+    }
+
+    function openNetworkSelector(platform) {
+      document.querySelector("#ussd-title").textContent = platform.name;
+      document.querySelector("#ussd-networks").replaceChildren(
+        ...Object.entries(platform.subscribe).flatMap(createNetworkOption));
+      document.querySelector("#ussd-note").textContent = isApple
+        ? "iPhones may not open USSD codes from a website. If nothing happens, copy the code and dial it in your Phone app."
+        : "Tap your network, then press Call in your dialer. If the dialer does not open, copy the code and dial it yourself.";
+      status.textContent = isMobile ? "" :
+        "USSD subscription is meant for mobile phones. Open this page on your phone, or dial the code there.";
+      visit.href = platform.url;
+      modal.showModal();
+    }
+
+    document.querySelector("#ussd-close").addEventListener("click", () => modal.close());
+    visit.addEventListener("click", () => modal.close());
+    // A click that lands on the dialog itself, outside its box, is on the backdrop.
+    modal.addEventListener("click", (event) => {
+      if (event.target !== modal) return;
+      const box = modal.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right ||
+          event.clientY < box.top || event.clientY > box.bottom) modal.close();
+    });
 
     function createPlatformCard(platform) {
       const item = document.createElement("li");
@@ -242,7 +389,7 @@
 
       if (platform.type === "ussd") {
         // Encode # so the browser passes it to the dialer as part of the code.
-        card.href = "tel:" + platform.code.replaceAll("#", "%23");
+        card.href = dialLink(platform.code);
         action.textContent = "Dial USSD";
 
         const code = document.createElement("code");
@@ -258,6 +405,15 @@
         card.target = "_blank";
         card.rel = "noopener";
         action.textContent = "Visit site";
+      }
+
+      // Browsers without <dialog> support keep the plain website link.
+      if (platform.subscribe && modal.showModal) {
+        card.setAttribute("aria-haspopup", "dialog");
+        card.addEventListener("click", (event) => {
+          event.preventDefault();
+          openNetworkSelector(platform);
+        });
       }
 
       card.append(logo, details, action);

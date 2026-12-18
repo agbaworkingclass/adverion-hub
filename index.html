@@ -139,67 +139,122 @@
     }
 
     .modal {
-      width: min(22rem, calc(100% - 2rem));
-      max-height: calc(100% - 2rem);
+      --accent: #8fb8d8;
+      width: min(22rem, calc(100% - 2.5rem));
+      max-height: calc(100% - 3rem);
       padding: 1.25rem;
-      border: 1px solid #46415f;
-      border-radius: 1.15rem;
-      background: #23213d;
-      color: inherit;
-      box-shadow: 0 1rem 3rem #08061b80;
-    }
-    .modal::backdrop { background: #08061bb8; }
-    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
-    .modal h2 { margin: 0; font-size: 1.35rem; }
-    .modal-head p { margin: .2rem 0 0; color: #dedaf1; }
-    .close {
-      flex: 0 0 2.75rem;
-      height: 2.75rem;
-      border: 1px solid #46415f;
+      border: 1px solid #2c333d;
+      border-top: 3px solid var(--accent);
       border-radius: .75rem;
-      background: transparent;
-      color: inherit;
-      font: inherit;
-      font-size: 1.5rem;
-      cursor: pointer;
+      background: #151a21;
+      color: #f2f4f7;
+      box-shadow: 0 1.5rem 3rem #0006;
+      opacity: 0;
+      transform: translateY(.5rem);
+      transition: opacity .18s ease, transform .18s ease,
+        display .18s allow-discrete, overlay .18s allow-discrete;
     }
-    .networks { display: grid; gap: .6rem; margin: 1rem 0; }
+    .modal[open] { opacity: 1; transform: none; }
+    .modal::backdrop {
+      background: #080a0ecc;
+      opacity: 0;
+      transition: opacity .18s ease, display .18s allow-discrete, overlay .18s allow-discrete;
+    }
+    .modal[open]::backdrop { opacity: 1; }
+    @starting-style {
+      .modal[open] { opacity: 0; transform: translateY(.5rem); }
+      .modal[open]::backdrop { opacity: 0; }
+    }
+
+    /* Accent and watermark crop for each platform. The crop values trim the blank margins of the logo files. */
+    .modal[data-platform="NaijaBid"] { --accent: #2fb379; --ratio: 500 / 380; --size: 216%; --position: 40.5% 51.5%; }
+    .modal[data-platform="M.Agric"] { --accent: #9acb45; --ratio: 815 / 235; --size: 125.6%; --position: 50% 48.5%; }
+    .modal[data-platform="M.Health"] { --accent: #5a9cf0; --ratio: 958 / 1070; --size: 209%; --position: 49% 53%; }
+    .modal[data-platform="FansCorner"] { --accent: #35e06a; --ratio: 1179 / 385; --size: 100%; --position: center; }
+
+    /* Screen blending hides the dark areas: white logo backgrounds are inverted to black first. */
+    .watermark {
+      position: absolute;
+      top: .75rem;
+      right: 2.5rem;
+      width: 7rem;
+      aspect-ratio: var(--ratio);
+      background-repeat: no-repeat;
+      background-size: var(--size);
+      background-position: var(--position);
+      filter: grayscale(1) invert(1);
+      mix-blend-mode: screen;
+      opacity: .09;
+      pointer-events: none;
+    }
+    .modal[data-platform="M.Agric"] .watermark { top: 1.25rem; width: 10rem; opacity: .11; }
+    .modal[data-platform="FansCorner"] .watermark { top: 1.25rem; width: 10rem; filter: grayscale(1); }
+    .modal > :not(.watermark) { position: relative; }
+
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
+    .modal h2 { margin: 0; font-size: 1.3rem; letter-spacing: -.01em; }
+    .modal-head p { margin: .25rem 0 0; color: #a7b0bd; font-size: .875rem; }
+    .close {
+      flex: 0 0 2.5rem;
+      display: grid;
+      place-items: center;
+      height: 2.5rem;
+      margin: -.35rem -.35rem 0 0;
+      padding: 0;
+      border: 0;
+      border-radius: .5rem;
+      background: transparent;
+      color: #a7b0bd;
+      cursor: pointer;
+      transition: background-color .15s ease, color .15s ease;
+    }
+    .close svg { width: 1rem; height: 1rem; }
+    .close:hover { background: #ffffff12; color: #fff; }
+
+    .networks { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: .6rem; margin: 1.25rem 0 1rem; }
+    .network, .copy {
+      border: 1px solid #303844;
+      background: #1d232c;
+      color: inherit;
+      transition: background-color .15s ease, border-color .15s ease;
+    }
     .network {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: .25rem .75rem;
-      min-height: 3.5rem;
-      padding: .75rem 1rem;
-      border: 1px solid #9288bd;
-      border-radius: .85rem;
-      background: #302a4d;
-      color: inherit;
-      font-weight: 700;
+      gap: .5rem;
+      padding: .7rem .85rem;
+      border-left: 3px solid var(--accent);
+      border-radius: .5rem 0 0 .5rem;
       text-decoration: none;
     }
+    .network-text { display: grid; gap: .15rem; font-weight: 600; }
+    .network .ussd-code { color: #c3cad5; font-size: .9375rem; font-weight: 400; }
+    .network::after { content: "Dial \203A"; color: var(--accent); font-size: .8125rem; font-weight: 700; white-space: nowrap; }
     .copy {
-      justify-self: end;
-      margin-top: -.3rem;
-      padding: .4rem;
-      border: 0;
-      background: none;
-      color: #dedaf1;
+      min-width: 3.75rem;
+      padding: 0 .75rem;
+      border-left: 0;
+      border-radius: 0 .5rem .5rem 0;
+      color: #a7b0bd;
       font: inherit;
       font-size: .8125rem;
-      text-decoration: underline;
       cursor: pointer;
     }
-    .modal .ussd-note { margin: 0; }
-    .status { margin: .75rem 0 0; color: #ffd99a; font-size: .875rem; line-height: 1.4; }
+    .network:hover, .copy:hover { background: #252d38; }
+    .copy:hover { color: #fff; }
+    .network:active, .copy:active { background: #2b3441; }
+    .modal .ussd-note { margin: 0; color: #a7b0bd; font-size: .8125rem; line-height: 1.5; }
+    .status { margin: .75rem 0 0; padding: .6rem .75rem; border-radius: .5rem; background: #ffffff0d; color: #f2f4f7; font-size: .8125rem; line-height: 1.45; }
     .status:empty { display: none; }
-    .visit { display: block; margin-top: 1rem; padding: .5rem; color: #a1f1e8; font-size: .875rem; font-weight: 700; text-align: center; }
-    .modal :focus-visible { outline: 3px solid #94e9e0; outline-offset: 2px; }
+    .visit { display: block; margin-top: 1rem; padding: .85rem .5rem 0; border-top: 1px solid #2c333d; color: var(--accent); font-size: .875rem; font-weight: 600; text-align: center; text-decoration: none; }
+    .visit:hover { text-decoration: underline; }
+    .modal :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     @media (prefers-reduced-motion: reduce) {
       .card { transition: none; }
       .card:hover, .card:active { transform: none; }
+      .modal, .modal::backdrop { transition: none; }
     }
   </style>
 </head>
@@ -218,12 +273,15 @@
   </main>
 
   <dialog class="modal" id="ussd-modal" aria-labelledby="ussd-title">
+    <div class="watermark" id="ussd-watermark" aria-hidden="true"></div>
     <div class="modal-head">
       <div>
         <h2 id="ussd-title"></h2>
         <p>Select Your Network</p>
       </div>
-      <button type="button" class="close" id="ussd-close" aria-label="Close">&times;</button>
+      <button type="button" class="close" id="ussd-close" aria-label="Close">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
     </div>
     <div class="networks" id="ussd-networks"></div>
     <p class="ussd-note" id="ussd-note"></p>
@@ -314,7 +372,10 @@
       const value = document.createElement("code");
       value.className = "ussd-code";
       value.textContent = code;
-      link.append(label, value);
+      const text = document.createElement("span");
+      text.className = "network-text";
+      text.append(label, value);
+      link.append(text);
 
       link.addEventListener("click", (event) => {
         if (isMobile) return;
@@ -326,7 +387,8 @@
       const copy = document.createElement("button");
       copy.type = "button";
       copy.className = "copy";
-      copy.textContent = "Copy " + network + " code";
+      copy.textContent = "Copy";
+      copy.setAttribute("aria-label", "Copy " + network + " code");
       copy.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(code);
@@ -340,6 +402,8 @@
     }
 
     function openNetworkSelector(platform) {
+      modal.dataset.platform = platform.name;
+      document.querySelector("#ussd-watermark").style.backgroundImage = 'url("' + platform.logo + '")';
       document.querySelector("#ussd-title").textContent = platform.name;
       document.querySelector("#ussd-networks").replaceChildren(
         ...Object.entries(platform.subscribe).flatMap(createNetworkOption));
